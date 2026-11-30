@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>VisualNMS</title>
+  <link rel="stylesheet" href="/assets/nms.css">
+  <link rel="stylesheet" href="/assets/hover.css">
+  <link rel="stylesheet" href="/assets/graph-windows.css">
+  <link rel="stylesheet" href="/assets/arrange.css">
+  <link rel="stylesheet" href="/assets/device-terminal.css">
+  <script src="/assets/spring.js" defer></script>
+  <script src="/assets/nms.js" defer></script>
+  <script src="/assets/floating-console.js" defer></script>
+  <script src="/assets/device-terminal.js" defer></script>
+  <script src="/assets/hover.js" defer></script>
+  <script src="/assets/graph-windows.js" defer></script>
+  <script src="/assets/arrange.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="router" viewBox="0 0 40 36"><ellipse cx="20" cy="10" rx="16" ry="7"/><path d="M4 10v15c0 4 7 7 16 7s16-3 16-7V10M10 11h8m-3-3 3 3-3 3m15-4h-8m3-3-3 3 3 3"/></symbol>
+    <symbol id="switch" viewBox="0 0 40 36"><rect x="3" y="7" width="34" height="23" rx="4"/><path d="M8 14h11m-3-3 3 3-3 3m16 4H21m3-3-3 3 3 3M8 24h2m3 0h2"/></symbol>
+    <symbol id="device" viewBox="0 0 40 36"><rect x="4" y="4" width="32" height="23" rx="3"/><path d="M14 33h12m-6-6v5"/></symbol>
+    <symbol id="vrf" viewBox="0 0 40 36"><path d="M9 27a7 7 0 0 1-1-14 10 10 0 0 1 19-4 9 9 0 1 1 4 18Z"/></symbol>
+    <symbol id="attachment" viewBox="0 0 40 36"><path d="M5 9h30v15h-7v4H12v-4H5zM12 10v6m5-6v6m6-6v6m5-6v6"/></symbol>
+    <symbol id="classic-port" viewBox="0 0 40 36"><use href="#attachment" width="40" height="36"/></symbol>
+    <symbol id="external" viewBox="0 0 20 20"><path d="M10 4h6v6m0-6L8 12M7 5H4v11h11v-3"/></symbol>
+    <symbol id="day" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15m10-10 1.4-1.4"/></symbol>
+    <symbol id="night" viewBox="0 0 20 20"><path d="M16.8 12.7a7.3 7.3 0 0 1-9.5-9.5 7.3 7.3 0 1 0 9.5 9.5Z"/></symbol>
+    <symbol id="refresh" viewBox="0 0 20 20"><path d="M16 8a6 6 0 1 0 0 5M16 3v5h-5"/></symbol>
+    <symbol id="ico-fit" viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></symbol>
+    <symbol id="ico-pin" viewBox="0 0 20 20"><path d="m11 3 6 6-2 1-2 4-3-2-5 5m3-7L6 7l4-2z"/></symbol>
+    <symbol id="terminal" viewBox="0 0 20 20"><path d="m3 5 5 5-5 5m7 0h7"/></symbol>
+    <symbol id="layers" viewBox="0 0 20 20"><path d="m2 7 8-4 8 4-8 4zM2 11l8 4 8-4"/></symbol>
+    <symbol id="arrange-icon" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="1.5"/><path d="M10 3v14M2 10h8"/></symbol>
+    <symbol id="map-icon" viewBox="0 0 20 20"><rect x="7" y="2" width="6" height="4" rx="1"/><rect x="1" y="14" width="6" height="4" rx="1"/><rect x="13" y="14" width="6" height="4" rx="1"/><path d="M10 6v4m-6 4v-4h12v4"/></symbol>
+  </svg>
+  <header class="topbar">
+    <h1 class="brand">Visual<span>NMS</span></h1>
+    <div class="top-actions">
+      <span id="connection" role="status" class="status"><i></i><span>Connecting</span></span>
+      <button id="rescan" class="small-btn" title="Rediscover topology" disabled><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><span class="action-label">Rediscover</span></button>
+      <div id="arrange-menu" hidden>
+        <button type="button" class="small-btn" id="arrange-toggle" aria-expanded="false" aria-controls="arrange-choices" title="Arrange windows">
+          <svg class="icon" aria-hidden="true"><use href="#arrange-icon"/></svg><span class="action-label">Arrange</span>
+        </button>
+        <div id="arrange-choices" role="group" aria-label="Arrange windows" hidden>
+          <button type="button" data-nms-arrange="floating" title="Tile visible graphs, consoles and kept cards">Tile floating windows</button>
+          <button type="button" data-nms-arrange="map" title="Tile the map, Link traffic, Devices and visible windows">Map in upper-left quarter</button>
+          <button type="button" data-nms-arrange="restore" disabled>Restore layout</button>
+        </div>
+      </div>
+      <a id="weblab-workspace" class="workspace" hidden href="/weblab/" title="Open Weblab workspace"><span class="action-label">Weblab workspace</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button id="theme" class="icon-button" aria-label="Switch color theme" title="Switch color theme"><svg class="icon" aria-hidden="true"><use href="#day"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div id="warning" class="warning" role="status" hidden></div>
+    <div class="workspace-grid">
+      <section class="map-panel panel">
+        <div class="panel-head"><div class="heading"><svg class="icon"><use href="#map-icon"/></svg><h2>Topology</h2></div><button type="button" id="map-options" class="small-btn" aria-expanded="false" aria-controls="map-options-panel">View ▾</button><div class="map-layers" id="map-options-panel"><label class="layout-control">Layout <select id="map-layout" aria-label="Map layout"><option value="layered">Clean layers</option><option value="spring">Spring</option><optgroup label="Preset"><option value="restore">Restore clean view</option></optgroup></select></label><label class="logical-toggle" title="Show interface names at both ends of physical links"><input id="show-interfaces" type="checkbox"> Interfaces</label><label class="logical-toggle" title="Show locally reported VRFs and customer-facing interfaces"><input id="show-logical" type="checkbox"> Logical layer</label><label id="classic-ports-toggle" class="logical-toggle" title="Show the switch ports that classic VisualNMS drew without a discovered neighbor" hidden><input id="show-classic-ports" type="checkbox"> Classic ports</label></div><div class="map-controls" role="group" aria-label="Map zoom"><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><output id="zoom-value">100%</output><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" aria-label="Fit topology" title="Fit topology"><svg class="icon"><use href="#ico-fit"/></svg></button></div></div>
+        <div id="map-wrap">
+          <svg id="network-map" role="group" aria-label="Discovered devices and network links" preserveAspectRatio="xMidYMid meet"><g id="edges"></g><g id="nodes"></g></svg>
+          <div id="empty-map" class="empty-map"><svg class="icon"><use href="#map-icon"/></svg><span>Waiting for discovery</span></div>
+        </div>
+        <div class="map-footer"><span id="inventory-count">0 devices · 0 links</span><div class="legend" title="Colored lengths show each direction’s traffic relative to the busiest direction in the last eight samples."><span><i class="swatch out"></i>A → B</span><span><i class="swatch in"></i>B → A</span></div></div>
+      </section>
+      <div class="side">
+        <section class="panel chart-panel" aria-label="Interface traffic">
+          <div class="panel-head"><h2>Link traffic</h2>
+            <div class="chart-actions">
+              <button id="pin" class="small-btn" disabled><svg class="icon" aria-hidden="true"><use href="#ico-pin"/></svg><span>Pin</span></button>
+              <button id="float-graph" class="small-btn" aria-label="Float graph" title="Float this graph over the map" disabled>Float graph</button>
+            </div>
+          </div>
+          <div id="graph-tabs" role="tablist" aria-label="Traffic graphs" hidden>
+            <button type="button" id="graph-tab-live" role="tab" aria-controls="graph-view" aria-selected="true" title="Follow links on the map">Live</button>
+          </div>
+          <div id="graph-view">
+            <div id="chart-empty" class="empty">Discovered links will appear here.</div>
+          </div>
+          <template id="link-traffic-template">
+            <div class="link-traffic">
+              <div class="link-name"></div>
+              <div class="subtle"></div>
+              <svg class="traffic-chart" role="img" aria-label="Directional traffic history"></svg>
+              <div class="rate-table">
+                <div><span><i class="swatch out"></i>A → B</span><strong>—</strong></div>
+                <div><span><i class="swatch in"></i>B → A</span><strong>—</strong></div>
+              </div>
+            </div>
+          </template>
+        </section>
+        <section class="panel devices-panel" aria-label="Device inventory">
+          <div class="panel-head">
+            <div class="heading"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><h2>Devices</h2></div>
+            <input id="device-search" type="search" aria-label="Search devices by name or IP address"
+                   placeholder="Search devices" title="Search by device name or IP address" autocomplete="off" spellcheck="false" aria-controls="device-list">
+            <span id="device-count" class="count" role="status">0</span>
+          </div>
+          <div id="device-details" hidden></div>
+          <div id="device-list"></div>
+          <div id="device-list-empty" class="empty" hidden></div>
+        </section>
+      </div>
+    </div>
+    <div class="bottom-status"><span id="seed"></span><div class="footer-links"><label id="access-preference" hidden>Device access <select id="access-default" aria-label="Preferred device access"><option value="inband">In-band (SSH/Telnet)</option><option value="console">Lab console</option></select></label><span id="updated"></span><a id="classic-demo" hidden href="/legacy/">Classic demo ↗</a></div></div>
+  </main>
+</body>
+</html>

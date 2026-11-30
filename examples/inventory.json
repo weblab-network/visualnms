@@ -1,0 +1,12 @@
+{
+  "seed": "192.0.2.1",
+  "interval": 5,
+  "access": {
+    "mode": "production",
+    "protocols": []
+  },
+  "devices": [
+    {"name": "R1", "ip": "192.0.2.1", "kind": "router"},
+    {"name": "SW1", "ip": "192.0.2.2", "kind": "switch"}
+  ]
+}
