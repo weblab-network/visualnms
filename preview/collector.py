@@ -51,6 +51,11 @@ def parse_output(output):
     for line in output.splitlines():
         if line.startswith(".") and " = " in line:
             previous, value = line.split(" = ", 1)
+            # At the end of a VACM view Net-SNMP repeats the last real OID with
+            # an exception. Keep the value returned immediately before it.
+            if value.startswith("No more variables left in this MIB View"):
+                previous = None
+                continue
             fields[previous] = value.strip()
         elif (previous and fields[previous].startswith("Hex-STRING:")
               and re.fullmatch(r"(?:[0-9A-Fa-f]{2}\s*)+", line.strip())):

@@ -15,9 +15,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y python3-aiohttp python3-asyncssh snmp
-      - name: Run collector, terminal and demo unit tests
+      - name: Run collector and terminal unit tests
         run: |
           /usr/bin/python3 -m unittest discover -s preview -p 'test_*.py' -v
-          /usr/bin/python3 -m unittest discover -s lab/frame_relay -p 'test_*.py' -v
       - name: Build the standalone monitor
         run: make build

@@ -10,6 +10,10 @@ def reading(t, inside, outside, *, width=32, uptime=100, disc=0):
 
 
 class CounterTests(unittest.TestCase):
+    def test_last_value_before_end_of_view(self):
+        walked = '.1.2.3 = STRING: "serial0"\n.1.2.3 = No more variables left in this MIB View'
+        self.assertEqual(parse_output(walked), {'.1.2.3': 'serial0'})
+
     def test_zero_baseline_and_both_directions(self):
         baseline = reading(4, 0, 0)
         self.assertEqual(rates(None, baseline, 100_000_000), (None, None))

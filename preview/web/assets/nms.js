@@ -677,7 +677,8 @@ function updateFrameRelay(details, node) {
     return;
   }
   const lmi = state.lmi;
-  section.append(element('p', '', lmi.type + ' LMI · ' + lmi.state + ' · ' +
+  const line = lmi.interface ? lmi.interface + ' · ' : '';
+  section.append(element('p', '', line + lmi.type + ' LMI · ' + lmi.state + ' · ' +
     lmi.sent + ' enquiries sent · ' + lmi.received + ' replies'));
   const table = element('table');
   const header = table.createTHead().insertRow();

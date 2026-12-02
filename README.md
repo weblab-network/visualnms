@@ -1,29 +1,17 @@
 # VisualNMS
 
-VisualNMS discovers a network from an SNMP seed and draws the links that devices report over LLDP or CDP. Select a link to graph traffic in both directions. Open a device’s SSH or Telnet terminal over the map while you watch the network.
+VisualNMS discovers routers and switches from a configured SNMP seed, maps LLDP and CDP neighbors, and graphs live traffic in both directions on each link. Select a device to inspect its interfaces or open an in-band terminal while watching the map.
 
-![VisualNMS showing a discovered campus, the R1–R2 traffic graph and R1's Frame Relay circuits](docs/campus.png)
+## Monitor your network
 
-## Try the included network
+1. Clone the repository on a Linux host with Docker Engine and IP reachability to your devices.
+2. Follow the [inventory and SNMP setup](docs/self-hosting.md#configure-discovery) to set the seed, management addresses and read-only SNMPv2c community.
+3. Run `make up` and open [VisualNMS on localhost:18766](http://127.0.0.1:18766/).
 
-On an x86-64 Linux host, install Docker Engine and the [demo prerequisites](docs/demo.md#start-the-demo), then run:
+The default deployment starts one monitor. Network devices supply discovery and traffic data. Browsers receive updates over WebSockets. You can enable SSH or Telnet terminals and configure a jump host for device management. [Self-hosting guide](docs/self-hosting.md) · [Device access](preview/DEVICE-ACCESS.md)
 
-```sh
-git clone https://github.com/weblab-network/visualnms.git
-cd visualnms
-sudo make demo
-```
+## Try a sample network
 
-Open [the demo on localhost:18769](http://localhost:18769/) when the launcher reports that the viewer is ready. The demo creates six FRR routers, four LL2S switches and five Alpine PCs. It brings up IS-IS, switching and the customer endpoints before opening the viewer. Select R1 to inspect a live Frame Relay circuit, or select **Classic ports** to reproduce the original VisualNMS map. Open **SSH** or **Telnet** on a router or switch and run `show version` with the read-only observer login. Run `sudo make demo-login` on the demo host for the current credentials. For maintenance, `sudo make demo-access MODE=full` enables a separate configuration account on the running devices. Use `MODE=read-only` when finished to end maintenance access and keep the running configuration. [Linux prerequisites, image downloads and cleanup](docs/demo.md)
+The [VisualNMS campus demo](https://github.com/weblab-network/visualnms-demo) provisions a disposable FRR and LL2S network and opens it in the same monitor. Its classic map recreates the network from the [original VisualNMS standalone demo](https://visualnms.com/standalone/).
 
-## Monitor your own devices
-
-Build the monitor with `make build`. Configure an inventory and a read-only SNMP community, then use `make up`. Open [the monitor on localhost:18766](http://localhost:18766/). VisualNMS follows neighbors within the configured inventory and shares live updates with browsers over WebSockets. In-band terminals are optional and can use a jump host. [Self-hosting guide](docs/self-hosting.md) · [Device access](preview/DEVICE-ACCESS.md)
-
-The demo is opt-in. Use `make build DEMO=1` to prepare its images and `sudo make up DEMO=1` to provision the network.
-
-## About VisualNMS
-
-This is the modern edition of VisualNMS. Its map, discovery and live link graphs grew out of the [original standalone demo](https://visualnms.com/standalone/). The included network uses the FRR and LL2S images from [Weblab.Network](https://weblab.network/).
-
-VisualNMS is published under the [MIT License](LICENSE). Bundled components have their own [third-party notices](THIRD_PARTY.md).
+VisualNMS is published under the [MIT License](LICENSE). Bundled components retain their [third-party notices](THIRD_PARTY.md).
