@@ -10,8 +10,8 @@ VisualNMS discovers routers and switches from a configured SNMP seed, maps LLDP 
 
 The default deployment starts one monitor. Network devices supply discovery and traffic data. Browsers receive updates over WebSockets. You can enable SSH or Telnet terminals and configure a jump host for device management. [Self-hosting guide](docs/self-hosting.md) · [Device access](preview/DEVICE-ACCESS.md)
 
-## Try a sample network
+## Classic demo
 
-The [VisualNMS campus demo](https://github.com/weblab-network/visualnms-demo) provisions a disposable FRR and LL2S network and opens it in the same monitor. Its classic map recreates the network from the [original VisualNMS standalone demo](https://visualnms.com/standalone/).
+Explore the original VisualNMS network map and live traffic graphs in the [Classic standalone demo](https://visualnms.com/standalone/).
 
 VisualNMS is published under the [MIT License](LICENSE). Bundled components retain their [third-party notices](THIRD_PARTY.md).

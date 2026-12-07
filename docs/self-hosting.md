@@ -1,6 +1,6 @@
 # Monitor your own network
 
-Run VisualNMS on a Linux host that can reach the management addresses of your devices. The monitor uses the host's routing table for SNMP and any enabled device terminals. Its HTTP and WebSocket listener binds to `127.0.0.1:18766`. The [companion campus demo](https://github.com/weblab-network/visualnms-demo) creates its own network.
+Run VisualNMS on a Linux host that can reach the management addresses of your devices. The monitor uses the host's routing table for SNMP and any enabled device terminals. Its HTTP and WebSocket listener binds to `127.0.0.1:18766`.
 
 ## Configure discovery
 
